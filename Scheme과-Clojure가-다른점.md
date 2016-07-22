@@ -1,0 +1,1 @@
+# Scheme과 Clojure가 다른점
