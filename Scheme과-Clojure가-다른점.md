@@ -43,3 +43,23 @@
   (> n 0) "positive"
   :else "zero")
 ```
+
+### 재귀 함수
+
+재귀 함수 사용 할 때 스택 소모를 막기 위해 꼬리 재귀 최적화를 수행하는 `recur`를 사용하면 됩니다.
+
+```clojure
+(defn sqrt-iter [guess x]
+      (if (good-enough guess x)
+        guess
+        (sqrt-iter (improve guess x) x)))
+```
+
+위 재귀 함수는 아래 처럼 `recur`를 사용한 것과 같습니다. 아래 처럼 사용해야 꼬리 최적화를 합니다.
+
+```clojure
+(defn sqrt-iter [guess x]
+      (if (good-enough guess x)
+        guess
+        (recur (improve guess x) x)))
+```
